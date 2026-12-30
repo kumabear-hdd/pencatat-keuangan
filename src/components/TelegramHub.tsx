@@ -99,7 +99,7 @@ export const TelegramHub: React.FC<TelegramHubProps> = ({
   }, [messages.length]);
 
   const activeCode = (codeInput || syncCode || 'KASSAKU-DEMO').trim();
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://domain-anda.app';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://kassakubot.vercel.app';
   const webhookUrl = `${origin}/api/telegram/webhook?syncCode=${encodeURIComponent(activeCode)}`;
 
   const handleCopy = async (key: string, value: string) => {

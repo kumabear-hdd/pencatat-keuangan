@@ -3,7 +3,14 @@ import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 
-const app = initializeApp(firebaseConfig);
+const customAuthDomain =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_FIREBASE_AUTH_DOMAIN
+    ? String(import.meta.env.VITE_FIREBASE_AUTH_DOMAIN).trim()
+    : '';
+
+const app = initializeApp(
+  customAuthDomain ? { ...firebaseConfig, authDomain: customAuthDomain } : firebaseConfig
+);
 
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);

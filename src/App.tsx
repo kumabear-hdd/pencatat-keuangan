@@ -700,6 +700,11 @@ export default function App() {
       const msg = err instanceof Error ? err.message : 'Gagal masuk dengan Google.';
       if (msg.includes('popup-closed-by-user')) {
         setAuthError('Jendela login Google ditutup sebelum selesai.');
+      } else if (msg.includes('unauthorized-domain')) {
+        const host = typeof window !== 'undefined' ? window.location.hostname : 'kassakubot.vercel.app';
+        setAuthError(
+          `Domain ${host} belum diizinkan di Firebase Authentication. Tambahkan ${host} di Firebase Console > Authentication > Settings > Authorized domains.`
+        );
       } else {
         setAuthError(msg);
       }
