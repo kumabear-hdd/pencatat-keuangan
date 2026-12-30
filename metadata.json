@@ -1,0 +1,6 @@
+{
+  "name": "KasSaku",
+  "description": "Aplikasi PWA pencatat keuangan dan anggaran pribadi berbahasa Indonesia dengan pencatatan otomatis melalui bot Telegram dan visualisasi data interaktif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
